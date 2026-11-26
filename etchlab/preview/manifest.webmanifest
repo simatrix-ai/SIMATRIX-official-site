@@ -1,0 +1,20 @@
+{
+  "id": "./index.html",
+  "name": "神马是刻蚀",
+  "short_name": "神马是刻蚀",
+  "lang": "zh-CN",
+  "description": "刻蚀教学工作台与现象课堂 · 示意模型，非真实工艺仿真",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0b0d10",
+  "background_color": "#0b0d10",
+  "icons": [
+    {
+      "src": "icons/stack.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

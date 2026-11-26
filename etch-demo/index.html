@@ -1,0 +1,10 @@
+<!doctype html>
+<!--
+[INPUT]: 依赖站内 EtchLab 的造型播放能力与同源父窗口消息。
+[OUTPUT]: 提供刻蚀形貌变化的实时展示窗口。
+[POS]: 首页演示适配层；不修改 EtchLab 的模型或计算。
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刻蚀形貌变化 · SiMatrix</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101113;font:11px system-ui;color:#9be8d5}iframe{width:100%;height:100%;border:0;display:block}.caption{position:absolute;left:14px;bottom:12px;pointer-events:none;background:#101113c9;border:1px solid #66d6bc42;border-radius:20px;padding:7px 12px}.caption b{font-weight:500;margin-left:9px}</style></head>
+<body><iframe id="lab" src="../etchlab/preview/index.html" title="EtchLab 实时造型"></iframe><span class="caption">刻蚀形貌变化 · 教学示意<b id="progress-label">正在准备</b></span><script src="bridge.js"></script></body></html>

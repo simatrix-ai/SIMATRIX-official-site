@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 ds/simatrix.css、studio.css、public.css 的结构类名，liquid-glass.js 写入的 --lg-lens 与指针变量。
- * [OUTPUT]: 提供液态玻璃材质、主题绿流体光晕、排版系统、浅色配色、共生标语、手机居中轮播、手机首屏的轻量版入口与首屏点阵层。
+ * [OUTPUT]: 提供液态玻璃材质、主题绿流体光晕、排版系统、浅色配色、共生标语、手机居中轮播、手机首屏的轻量版入口、与轻量版同一版式的首屏（居中标题、点阵光晕、随滚动立起的 Fab 舞台），以及首屏与鲨鱼背景的交接（滚动时间线）。
  * [POS]: 最后加载的视觉层；只覆盖材质、排版与布局细节，不改动模板结构。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -582,16 +582,55 @@ html:root body.studio-site .liquid-lens.liquid-lens:is([data-state="settling"], 
   .studio-site .edition-hint svg { width: 14px; height: 14px; }
 }
 
-/* 首屏点阵（hero-field.js 挂载，与轻量版同一组件）：铺在首屏文字与 Fab 之下，四周淡出，不接收指针。 */
+/* ---------- 首屏与轻量版同一版式：标题居中，点阵是标题后的光晕，Fab 是下方的宽舞台，随滚动立起 ----------
+   材质各归各：沉浸版保留衬线标题、液态玻璃与可拖动的实时 Fab；只在首屏（.cinematic-hero）生效。 */
 .studio-site .rf-hero { position: relative; isolation: isolate; }
-.studio-site .rf-hero .hero-field {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 34% 46%, #000 22%, transparent 78%);
-  mask-image: radial-gradient(ellipse 70% 72% at 34% 46%, #000 22%, transparent 78%);
+.studio-site .cinematic-hero::before { display: none; }
+.studio-site .cinematic-hero .rf-hero-inner { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+.studio-site .cinematic-hero .rf-hero-copy { align-items: center; text-align: center; padding: clamp(48px, 10vh, 112px) 0 0; }
+.studio-site .cinematic-hero .hero-lede { max-width: 32em; text-wrap: balance; }
+.studio-site .cinematic-hero .hero-lede b { white-space: nowrap; } /* 居中折行时，加粗词组不断开 */
+.studio-site .cinematic-hero .rf-hero-actions { justify-content: center; }
+.studio-site .cinematic-hero .hero-visual { width: 100%; margin: clamp(56px, 9vh, 104px) 0 0; perspective: 1800px; }
+.studio-site .cinematic-hero .hero-fab-view {
+  aspect-ratio: 16 / 9.4; border-radius: 32px; transform-origin: 50% 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 50px 100px -50px rgba(0, 0, 0, .35), inset 0 0 0 1px var(--sm-line);
 }
+.studio-site .cinematic-hero .hero-fab-view > img { object-fit: cover; object-position: 55% 62%; }
+.studio-site .cinematic-hero .hero-fab-caption { margin-top: 16px; }
+@media (min-width: 641px) {
+  .studio-site .cinematic-hero .sm-mega { font-size: clamp(64px, 8.4vw, 116px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .studio-site .cinematic-hero .hero-fab-view { animation: fab-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+  }
+}
+@keyframes fab-rise { from { transform: rotateX(16deg) scale(.9); } }
+
+/* 首屏点阵（hero-field.js 挂载，与轻量版同一组件）：只铺第一屏，以标题为圆心淡出，不接收指针。 */
+.studio-site .rf-hero .hero-field {
+  position: absolute; inset: 0 0 auto; height: min(100svh, 1000px); z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 72% 64% at 50% 40%, #000 18%, transparent 76%);
+  mask-image: radial-gradient(ellipse 72% 64% at 50% 40%, #000 18%, transparent 76%);
+}
+/* 一屏一个主角：首屏是点阵与 Fab 舞台；首屏离开视口时鲨鱼才浮上来（opacity 补到 .pixel-ocean 的原值）。
+   不支持滚动时间线的浏览器不铺点阵，保留原来的鲨鱼背景。 */
+body { timeline-scope: --hero-screen; }
+.studio-site .cinematic-hero { view-timeline: --hero-screen block; view-timeline-inset: 0px; }
+@supports (animation-timeline: view()) {
+  .pixel-ocean { animation: ocean-surface linear both; animation-timeline: --hero-screen; animation-range: exit 12% exit 64%; }
+}
+@supports not (animation-timeline: view()) {
+  .studio-site .rf-hero .hero-field { display: none; }
+}
+@keyframes ocean-surface { from { opacity: 0; } }
 @media (max-width: 640px) {
   .studio-site .rf-hero .hero-field {
-    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 30%, #000 20%, transparent 80%);
-    mask-image: radial-gradient(ellipse 90% 60% at 50% 30%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 96% 56% at 50% 36%, #000 22%, transparent 80%);
+    mask-image: radial-gradient(ellipse 96% 56% at 50% 36%, #000 22%, transparent 80%);
   }
+  .studio-site .cinematic-hero .rf-hero-copy { padding-top: 28px; }
+  .studio-site .cinematic-hero .hero-fab-view { aspect-ratio: 4 / 3.4; border-radius: 24px; }
+  .studio-site .cinematic-hero .hero-visual { margin: 40px 0 18px; }
 }

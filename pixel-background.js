@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 pixels 的游动模型、ASCII 渲染器与 DS 主题。
- * [OUTPUT]: 提供全站鲨鱼背景、逐行阅读保护、卡片避让与动效开关。
- * [POS]: 持久背景层；路径切换保留画布，正文上方不拦截输入。
+ * [OUTPUT]: 提供全站鲨鱼背景、逐行阅读保护、卡片避让与动效开关；画布被样式淡到全透明时暂停演算。
+ * [POS]: 持久背景层；路径切换保留画布，正文上方不拦截输入。首页首屏让给 hero-field.js 的点阵，透明度由 glass.css 的滚动时间线决定。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import { World } from './pixels/world.js';
@@ -91,6 +91,8 @@ function keepInView(){
 function tick(now){
   raf=0;if(document.hidden||!enabled())return;
   const interval=mobile.matches?50:1000/24;
+  // 首屏让给点阵（glass.css 用滚动时间线把画布淡到 0）：看不见时只等，不演算
+  if(now-last>=interval&&getComputedStyle(canvas).opacity==='0'){last=now;raf=requestAnimationFrame(tick);return;}
   if(now-last>=interval){
     const dt=Math.min((now-last)/1000,.12);acc+=dt*.65;last=now;
     for(let steps=0;acc>=STEP&&steps<5;steps++){world.step(STEP);acc-=STEP;}

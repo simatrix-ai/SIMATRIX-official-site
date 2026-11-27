@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 ds/simatrix.css、studio.css、public.css 的结构类名，liquid-glass.js 写入的 --lg-lens 与指针变量。
- * [OUTPUT]: 提供液态玻璃材质、主题绿流体光晕、排版系统、浅色配色、共生标语与手机居中轮播。
+ * [OUTPUT]: 提供液态玻璃材质、主题绿流体光晕、排版系统、浅色配色、共生标语、手机居中轮播与手机首屏的轻量版入口。
  * [POS]: 最后加载的视觉层；只覆盖材质、排版与布局细节，不改动模板结构。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -574,3 +574,10 @@ html:root body.studio-site .liquid-lens.liquid-lens:is([data-state="settling"], 
 @media (prefers-reduced-motion: reduce) { .book-deck.is-snap .rf-case { transition: none; } }
 /* 手机：刻蚀页是点按播放的实时画面，保留它的“播放演示”按钮（其余作品居中即自动播放）。 */
 .book-deck.is-snap .rf-case:has(.case-interactive) .case-media-controls { display: flex; }
+
+/* 版本入口：顶栏“轻量版”在手机上让位给图标按钮；手机首屏改在主按钮下方给出一行入口。 */
+.studio-site .edition-hint { display: none; }
+@media (max-width: 640px) {
+  .studio-site .edition-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 12px; color: var(--sm-fg-3); }
+  .studio-site .edition-hint svg { width: 14px; height: 14px; }
+}

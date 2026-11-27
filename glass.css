@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 ds/simatrix.css、studio.css、public.css 的结构类名，liquid-glass.js 写入的 --lg-lens 与指针变量。
- * [OUTPUT]: 提供液态玻璃材质、主题绿流体光晕、排版系统、浅色配色、共生标语、手机居中轮播与手机首屏的轻量版入口。
+ * [OUTPUT]: 提供液态玻璃材质、主题绿流体光晕、排版系统、浅色配色、共生标语、手机居中轮播、手机首屏的轻量版入口与首屏点阵层。
  * [POS]: 最后加载的视觉层；只覆盖材质、排版与布局细节，不改动模板结构。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -580,4 +580,18 @@ html:root body.studio-site .liquid-lens.liquid-lens:is([data-state="settling"], 
 @media (max-width: 640px) {
   .studio-site .edition-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 12px; color: var(--sm-fg-3); }
   .studio-site .edition-hint svg { width: 14px; height: 14px; }
+}
+
+/* 首屏点阵（hero-field.js 挂载，与轻量版同一组件）：铺在首屏文字与 Fab 之下，四周淡出，不接收指针。 */
+.studio-site .rf-hero { position: relative; isolation: isolate; }
+.studio-site .rf-hero .hero-field {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 34% 46%, #000 22%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 72% at 34% 46%, #000 22%, transparent 78%);
+}
+@media (max-width: 640px) {
+  .studio-site .rf-hero .hero-field {
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 30%, #000 20%, transparent 80%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 30%, #000 20%, transparent 80%);
+  }
 }

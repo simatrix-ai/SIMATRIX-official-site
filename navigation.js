@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖页面标记、浏览器接口与既有设计系统。
- * [OUTPUT]: 提供页面导航与缓存切换。
+ * [OUTPUT]: 提供沉浸版六页之间的导航与缓存切换（首页 immersive）；站点根的轻量版走整页跳转。
  * [POS]: 交接模板的交互模块；公开内容由生成器注入。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -8,7 +8,7 @@
 
 // Keep the glass navigation alive; only the page content changes.
 (() => {
-  const names=new Set(['index','work','lab','about','careers','contact']);
+  const names=new Set(['immersive','work','lab','about','careers','contact']);
   const records=new Map(),pending=new Map(),warmed=new Set();
   const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const runtimeVersion=document.querySelector('script[src*="navigation.js"]')?.getAttribute('src');
@@ -18,7 +18,8 @@
   function key(href){
     const url=new URL(href,location.href);
     if(url.origin!==location.origin)return null;
-    const path=url.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'')||'index';
+    // 站点根 / 是轻量版，不归本路由接管：空路径不在 names 里，走整页跳转。
+    const path=url.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'');
     return names.has(path)?path:null;
   }
   function record(doc,url,initialized=false){
@@ -53,7 +54,7 @@
     if(pending.has(name))return pending.get(name);
     // Cloudflare Pages 把 *.html 308 到无后缀地址：线上直接请求无后缀地址，省一次往返；本地预览仍用 .html。
     const local=/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
-    const url=new URL(local?`${name}.html`:name==='index'?'/':`/${name}`,location.origin+'/');
+    const url=new URL(local?`${name}.html`:`/${name}`,location.origin+'/');
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
     const promise=fetch(url,{credentials:'same-origin',signal:controller.signal,priority:'low'})
       .then(response=>{if(!response.ok)throw new Error('Page unavailable');return response.text();})
